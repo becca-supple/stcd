@@ -105,6 +105,7 @@ conditional_independencies <- function(data,
                                        time = "Year",
                                        family = "gaussian",
                                        modeltype = "separated",
+                                       knots = NULL,
                                        neighborhood = NULL,
                                        alpha = 0.05,
                                        collider_rule = "conservative",
@@ -124,6 +125,7 @@ conditional_independencies <- function(data,
   k0 <- k0
   nsim <- nsim
   max_lag <- max_lag
+  knots <- knots
   if(independence_test %in% c("GCM", "WGCM") == FALSE){
     stop("\nError specifying independence test. Only GCM or WGCM independence tests supported.")
   }
@@ -313,7 +315,8 @@ conditional_independencies <- function(data,
                                  distribution = Xi_past_dist,
                                  Env = res_store,
                                  modeltype = modeltype,
-                                 spatial_str = space)
+                                 spatial_str = space,
+                                 k = knots)
 
         if(!silent){cat("\nFitting ", colnames(design)[Xj_t], " ~ ", S)}
 
@@ -324,7 +327,8 @@ conditional_independencies <- function(data,
                               distribution = Xj_t_dist,
                               Env = res_store,
                               modeltype = modeltype,
-                              spatial_str = space)
+                              spatial_str = space,
+                              k = knots)
 
         if(independence_test == "GCM"){
           test_result <-  gcm.test(resid.XonZ = Xi_past_S,
@@ -521,7 +525,8 @@ conditional_independencies <- function(data,
                                   distribution = distributions[Xi_tau],
                                   Env = res_store,
                                   modeltype = modeltype,
-                                  spatial_str = space)
+                                  spatial_str = space,
+                                  k = knots)
 
           if(!silent){cat("\nFitting ", colnames(design)[Xj_t], " ~ ", Z)}
 
@@ -532,7 +537,8 @@ conditional_independencies <- function(data,
                                 distribution = distributions[Xj_t],
                                 Env = res_store,
                                 modeltype = modeltype,
-                                spatial_str = space)
+                                spatial_str = space,
+                                k = knots)
 
           if(independence_test == "GCM"){
             test_result <-  gcm.test(resid.XonZ = Xi_tau_Z,
@@ -886,7 +892,8 @@ conditional_independencies <- function(data,
                                 distribution = distributions[Xi_tau],
                                 Env = res_store,
                                 modeltype = modeltype,
-                                spatial_str = space)
+                                spatial_str = space,
+                                k = knots)
 
         if(!silent){cat("\nFitting ", colnames(design)[Xi_tau], " ~ ", Z)}
 
@@ -897,7 +904,8 @@ conditional_independencies <- function(data,
                               distribution = distributions[Xj_t],
                               Env = res_store,
                               modeltype = modeltype,
-                              spatial_str = space)
+                              spatial_str = space,
+                              k = knots)
 
         if(independence_test == "GCM"){
           test_result <-  gcm.test(resid.XonZ = Xi_tau_Z,

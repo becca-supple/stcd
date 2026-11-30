@@ -12,6 +12,7 @@ conditional_independencies(
   time = "Year",
   family = "gaussian",
   modeltype = "separated",
+  knots = NULL,
   neighborhood = NULL,
   alpha = 0.05,
   collider_rule = "conservative",

@@ -245,7 +245,8 @@ fit_custom_gam.coord_dsgn <- function(design,
                                       model_on = b, #variable(s) to predict with or "null" for null model
                                       distribution = distribution, #distribution of a
                                       modeltype = modeltype,
-                                      coords = c("x", "y") #vector of names of coordinate axes
+                                      coords = c("x", "y"), #vector of names of coordinate axes
+                                      k = NULL
 ){
 
   if (response %in% model_on) {
@@ -255,7 +256,11 @@ fit_custom_gam.coord_dsgn <- function(design,
   if("null" %in% model_on){
 
     #Create spatial smooth
-    formula <- paste0("s(", coords[1], ", ", coords[2], ")")
+    if(is.null(k)){
+      formula <- paste0("s(", coords[1], ", ", coords[2], ")")
+    }else{
+      formula <- paste0("s(", coords[1], ", ", coords[2], ", k = ", k, ")")
+    }
     #Connect to response
     formula <- paste(colnames(design)[response], formula, sep = " ~ ")
     #Format
@@ -280,24 +285,54 @@ fit_custom_gam.coord_dsgn <- function(design,
       #Find the right column in design for each predictor
       vars_c_design <- colnames(design)[model_on]
 
-      for(c_ind in seq(1, length(model_on))){
+      if(is.null(k)){
 
-        #Combine into a single formula
+        for(c_ind in seq(1, length(model_on))){
 
-        c_formula <- paste("s(", vars_c_design[c_ind], ", bs = 'tp')", sep = "")
+          #Combine into a single formula
 
-        if(c_ind == 1){
-          formula <- paste(formula, c_formula)
-        }else{
-          formula <- paste(formula, c_formula, sep = " + ")
+          c_formula <- paste("s(", vars_c_design[c_ind], ", bs = 'tp')", sep = "")
+
+          if(c_ind == 1){
+            formula <- paste(formula, c_formula)
+          }else{
+            formula <- paste(formula, c_formula, sep = " + ")
+          }
+
+        }
+
+      }else{
+
+        for(c_ind in seq(1, length(model_on))){
+
+          #Combine into a single formula
+
+          c_formula <- paste("s(", vars_c_design[c_ind], ", bs = 'tp', k = ", k, ")", sep = "")
+
+          if(c_ind == 1){
+            formula <- paste(formula, c_formula)
+          }else{
+            formula <- paste(formula, c_formula, sep = " + ")
+          }
+
         }
 
       }
 
       #Add spatial smooth
-      formula <- paste(formula,
-                       paste0("s(", coords[1], ", ", coords[2], ")"),
-                       sep = " + ")
+      if(is.null(k)){
+
+        formula <- paste(formula,
+                         paste0("s(", coords[1], ", ", coords[2], ")"),
+                         sep = " + ")
+
+      }else{
+
+        formula <- paste(formula,
+                         paste0("s(", coords[1], ", ", coords[2], ", k = ", k, ")"),
+                         sep = " + ")
+
+      }
 
       formula <- as.formula(formula)
 
@@ -325,11 +360,21 @@ fit_custom_gam.coord_dsgn <- function(design,
         for(c_ind in seq(1, length(model_on))){
 
           #Combine into a single formula
+          if(is.null(k)){
 
-          c_formula <- paste0("te(", vars_c_design[c_ind],
-                              ",",
-                              coords[1], ", ", coords[2],
-                              ", bs = c('tp'))")
+            c_formula <- paste0("te(", vars_c_design[c_ind],
+                                ",",
+                                coords[1], ", ", coords[2],
+                                ", bs = c('tp'))")
+
+          }else{
+
+            c_formula <- paste0("te(", vars_c_design[c_ind],
+                                ",",
+                                coords[1], ", ", coords[2],
+                                ", bs = c('tp'), k = ", k, ")")
+
+          }
 
           if(c_ind == 1){
             formula <- paste(formula, c_formula)
@@ -363,12 +408,23 @@ fit_custom_gam.coord_dsgn <- function(design,
           for(c_ind in seq(1, length(model_on))){
 
             #Combine into a single formula
+            if(is.null(k)){
 
-            c_formula <- paste0("s(", vars_c_design[c_ind], ", bs = 'tp') + ",
-                                "te(", vars_c_design[c_ind],
-                                ",",
-                                coords[1], ", ", coords[2],
-                                ", bs = c('tp'))")
+              c_formula <- paste0("s(", vars_c_design[c_ind], ", bs = 'tp') + ",
+                                  "te(", vars_c_design[c_ind],
+                                  ",",
+                                  coords[1], ", ", coords[2],
+                                  ", bs = c('tp'))")
+
+            }else{
+
+              c_formula <- paste0("s(", vars_c_design[c_ind], ", bs = 'tp') + ",
+                                  "te(", vars_c_design[c_ind],
+                                  ",",
+                                  coords[1], ", ", coords[2],
+                                  ", bs = c('tp'), k = ", k, ")")
+
+            }
 
             if(c_ind == 1){
               formula <- paste(formula, c_formula)
@@ -379,9 +435,20 @@ fit_custom_gam.coord_dsgn <- function(design,
           }
 
           #Add spatial smooth
-          formula <- paste(formula,
-                           paste0("s(", coords[1], ", ", coords[2], ")"),
-                           sep = " + ")
+          if(is.null(k)){
+
+            formula <- paste(formula,
+                             paste0("s(", coords[1], ", ", coords[2], ")"),
+                             sep = " + ")
+
+          }else{
+
+            formula <- paste(formula,
+                             paste0("s(", coords[1], ", ", coords[2], ", k = ", k, ")"),
+                             sep = " + ")
+
+          }
+
 
           formula <- as.formula(formula)
 
@@ -410,10 +477,21 @@ fit_custom_gam.coord_dsgn <- function(design,
             for(c_ind in seq(1, length(model_on))){
 
               #Combine into a single formula
-              c_formula <- paste0("s(", vars_c_design[c_ind],
-                                  ",",
-                                  coords[1], ", ", coords[2],
-                                  ", bs = 'tp')")
+              if(is.null(k)){
+
+                c_formula <- paste0("s(", vars_c_design[c_ind],
+                                    ",",
+                                    coords[1], ", ", coords[2],
+                                    ", bs = 'tp')")
+
+              }else{
+
+                c_formula <- paste0("s(", vars_c_design[c_ind],
+                                    ",",
+                                    coords[1], ", ", coords[2],
+                                    ", bs = 'tp', k = ", k, ")")
+
+              }
 
               if(c_ind == 1){
                 formula <- paste(formula, c_formula)

@@ -32,6 +32,8 @@ find_or_fit(
 "tensor", or "both". Not relevant when \code{model_on = "null"}.}
 
 \item{spatial_str}{named list with either coords, or sites & nb}
+
+\item{k}{knots, only relevant for certain model types}
 }
 \value{
 residuals of the designated model, either via accessing the temporary

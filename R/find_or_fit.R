@@ -11,6 +11,7 @@
 #' @param Env temporary environment storing residuals while running
 #' [conditional_independencies]
 #' @param spatial_str named list with either coords, or sites & nb
+#' @param k knots, only relevant for certain model types
 #'
 #' @keywords internal
 #' @returns residuals of the designated model, either via accessing the temporary
@@ -36,7 +37,8 @@ find_or_fit.discrete_dsgn <- function(design,
                                       distribution = distributions[a], #distribution of a
                                       Env = res_store,
                                       modeltype = modeltype,
-                                      spatial_str = list(sites = sites, nb = neighborhood)
+                                      spatial_str = list(sites = sites, nb = neighborhood),
+                                      k = NULL
 ){
 
   cond_key <- paste(model_on, collapse = ";")
@@ -56,6 +58,7 @@ find_or_fit.discrete_dsgn <- function(design,
     distribution <- force(distribution)
     nb <- spatial_str[["nb"]]
     modeltype <- modeltype
+    k <- k
 
     #fit and extract residuals
     Env[[key]] <- fit_custom_gam(design = design,
@@ -64,7 +67,8 @@ find_or_fit.discrete_dsgn <- function(design,
                                  distribution = distribution,
                                  modeltype = modeltype,
                                  sites = sites,
-                                 nb = nb)
+                                 nb = nb,
+                                 k = k)
 
     return(Env[[key]])
 
@@ -79,7 +83,8 @@ find_or_fit.coord_dsgn <- function(design,
                                    distribution = distributions[a], #distribution of a
                                    Env = res_store,
                                    modeltype = modeltype,
-                                   spatial_str = list(coords = coords)
+                                   spatial_str = list(coords = coords),
+                                   k = knots
 ){
 
   cond_key <- paste(model_on, collapse = ";")
@@ -105,7 +110,8 @@ find_or_fit.coord_dsgn <- function(design,
                                  model_on = model_on,
                                  distribution = distribution,
                                  modeltype = modeltype,
-                                 coords = coords)
+                                 coords = coords,
+                                 k = k)
 
     return(Env[[key]])
 
