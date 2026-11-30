@@ -59,8 +59,10 @@ specifications} for more details. See \link{build_neighborhood} to construct.
 \section{Fitting coordinate space models}{
 
 When a \code{coord_dsgn} object is passed to \code{fit_custom_gam}, it fits a
-2-dimensional \link[mgcv:smooth.terms]{thin plate spline} (\code{bs = "tp"}), either additively,
-in a tensor product, or both (see description of model types in above section).
+3-dimensional ("3D") \link[mgcv:smooth.terms]{thin plate spline} (\code{bs = "tp"})
+or 2-dimensional \link[mgcv:smooth.terms]{thin plate spline}, either additively
+("separated"), in a tensor product ("tensor"), or "both" (see description of
+model types in above section).
 
 The following argument must also be provided for coordinate space models:
 \itemize{

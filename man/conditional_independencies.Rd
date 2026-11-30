@@ -42,7 +42,7 @@ if in coordinate space. Otherwise, \code{NULL}.}
 of each time series. If one string is provided, it is assumed that is the
 family of all variables.}
 
-\item{modeltype}{One of \code{"separated"}, \code{"tensor"}, or \code{"both"}. See
+\item{modeltype}{One of \code{"3D"}, \code{"separated"}, \code{"tensor"}, or \code{"both"}. See
 \link{fit_custom_gam}.}
 
 \item{neighborhood}{List defining neighborhood structure (only in discrete

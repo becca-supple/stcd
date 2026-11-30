@@ -11,7 +11,7 @@
 #' @param family Ordered vector of strings indicating the distributions/family
 #' of each time series. If one string is provided, it is assumed that is the
 #' family of all variables.
-#' @param modeltype One of `"separated"`, `"tensor"`, or `"both"`. See
+#' @param modeltype One of `"3D"`, `"separated"`, `"tensor"`, or `"both"`. See
 #' [fit_custom_gam].
 #' @param neighborhood List defining neighborhood structure (only in discrete
 #' space). See [build_neighborhood].
