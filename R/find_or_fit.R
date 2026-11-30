@@ -23,7 +23,8 @@ find_or_fit <- function(design,
                         distribution = distributions[a], #distribution of a
                         Env = res_store,
                         modeltype = modeltype,
-                        spatial_str = space #named list with either coords, or sites & nb
+                        spatial_str = space, #named list with either coords, or sites & nb
+                        ...
 ){
 
   UseMethod("find_or_fit")

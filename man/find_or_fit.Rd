@@ -12,7 +12,8 @@ find_or_fit(
   distribution = distributions[a],
   Env = res_store,
   modeltype = modeltype,
-  spatial_str = space
+  spatial_str = space,
+  ...
 )
 }
 \arguments{
