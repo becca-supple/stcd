@@ -40,3 +40,4 @@ importFrom(stats,
 importFrom(stringr,str_split)
 importFrom(tidyselect,all_of)
 importFrom(utils,combn)
+importFrom(mgcv,ldTweedie)
